@@ -20,12 +20,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Firma del APK release: la llave está en app/KeysTecmundo.jks
+    signingConfigs {
+        create("release") {
+            storeFile = file("KeysTecmundo.jks")
+            storePassword = "ContrasenaTecmundo.2026"   // contraseña del archivo de llaves
+            keyAlias = "key0"
+            keyPassword = "ContrasenaTecmundo.2026"     // contraseña de la llave (suele ser la misma)
+        }
+    }
+
     buildTypes {
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            // Sin optimization/R8: con packageScope borraba clases de androidx que la app usa y se cerraba al abrir
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
