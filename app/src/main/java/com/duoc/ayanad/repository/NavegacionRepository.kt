@@ -1,13 +1,13 @@
 package com.duoc.ayanad.repository
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.AddCircle
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material.icons.outlined.AddCircle
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Settings
 import com.duoc.ayanad.ui.navigation.NavegacionItem
 import com.duoc.ayanad.ui.navigation.Rutas
 
@@ -21,17 +21,17 @@ class NavegacionRepository {
                 NavegacionItem(
                     titulo = "Inicio",
                     ruta = Rutas.INICIO_PRODUCTOR,
-                    icono = Icons.Default.Home
+                    icono = Icons.Outlined.Home
                 ),
                 NavegacionItem(
                     titulo = "Nueva Solicitud",
                     ruta = Rutas.CREAR_SOLICITUD,
-                    icono = Icons.Default.AddCircle
+                    icono = Icons.Outlined.AddCircle
                 ),
                 NavegacionItem(
                     titulo = "Mis Solicitudes",
                     ruta = Rutas.MIS_SOLICITUDES,
-                    icono = Icons.AutoMirrored.Filled.List
+                    icono = Icons.AutoMirrored.Outlined.List
                 )
             )
 
@@ -39,17 +39,17 @@ class NavegacionRepository {
                 NavegacionItem(
                     titulo = "Inicio",
                     ruta = Rutas.INICIO_APLICADOR,
-                    icono = Icons.Default.Home
+                    icono = Icons.Outlined.Home
                 ),
                 NavegacionItem(
                     titulo = "Buscar Cerca",
                     ruta = Rutas.SOLICITUDES_CERCA,
-                    icono = Icons.Default.LocationOn
+                    icono = Icons.Outlined.LocationOn
                 ),
                 NavegacionItem(
                     titulo = "Mis Ofertas",
                     ruta = Rutas.MIS_OFERTAS,
-                    icono = Icons.Default.Check
+                    icono = Icons.Outlined.Check
                 )
             )
 
@@ -58,7 +58,7 @@ class NavegacionRepository {
                 NavegacionItem(
                     titulo = "Usuarios",
                     ruta = Rutas.ADMIN,
-                    icono = Icons.Default.Settings
+                    icono = Icons.Outlined.Settings
                 )
             )
 
@@ -69,7 +69,7 @@ class NavegacionRepository {
         return items + NavegacionItem(
             titulo = "Mi Perfil",
             ruta = Rutas.PERFIL,
-            icono = Icons.Default.Person
+            icono = Icons.Outlined.Person
         )
     }
 

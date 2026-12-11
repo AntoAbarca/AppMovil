@@ -4,26 +4,33 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import com.duoc.ayanad.ui.navigation.NavegacionItem
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Colores compartidos (mismos valores que usan Login / Inicio)
-val TmAzul = Color(0xFF2962FF)
-val TmFondo = Color(0xFFF5F7FA)
-val TmBorde = Color(0xFFB3C4FF)
+// Colores compartidos (tema oscuro TecMundo)
+val TmAzul = Color(0xFF0A9CFF)          // azul de acción
+val TmFondo = Color(0xFF000000)         // fondo de pantalla
+val TmSuperficie = Color(0xFF111111)    // tarjetas, barra inferior, campos
+val TmBorde = Color(0xFF2A2A2A)         // borde fino de tarjetas
+val TmCirculo = Color(0xFF262626)       // círculos de iconos / item seleccionado
+val TmTextoSec = Color(0xFFA3A3A3)      // texto secundario
+val TmRojo = Color(0xFFFF4D57)          // punto de "nuevo" y errores
 
 val REGIONES = listOf(
     "Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo",
@@ -43,26 +50,31 @@ class MenuNavegacion(
 
 val LocalMenuNavegacion = compositionLocalOf<MenuNavegacion?> { null }
 
-/** Campos de texto con fondo blanco y letras negras (se leen igual en modo claro y oscuro). */
+/** Campos de texto oscuros con letras blancas y borde fino. */
 @Composable
 fun tmCamposColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = Color.Black,
-    unfocusedTextColor = Color.Black,
-    errorTextColor = Color.Black,
-    disabledTextColor = Color.Black,
-    focusedContainerColor = Color.White,
-    unfocusedContainerColor = Color.White,
-    errorContainerColor = Color.White,
-    disabledContainerColor = Color.White,
+    focusedTextColor = Color.White,
+    unfocusedTextColor = Color.White,
+    errorTextColor = Color.White,
+    disabledTextColor = TmTextoSec,
+    focusedContainerColor = TmSuperficie,
+    unfocusedContainerColor = TmSuperficie,
+    errorContainerColor = TmSuperficie,
+    disabledContainerColor = TmSuperficie,
     cursorColor = TmAzul,
+    errorCursorColor = TmRojo,
     focusedBorderColor = TmAzul,
     unfocusedBorderColor = TmBorde,
+    errorBorderColor = TmRojo,
     focusedLabelColor = TmAzul,
-    unfocusedLabelColor = Color.DarkGray,
-    focusedTrailingIconColor = Color.Black,
-    unfocusedTrailingIconColor = Color.Black,
-    focusedPrefixColor = Color.Black,
-    unfocusedPrefixColor = Color.Black
+    unfocusedLabelColor = TmTextoSec,
+    errorLabelColor = TmRojo,
+    focusedPlaceholderColor = TmTextoSec,
+    unfocusedPlaceholderColor = TmTextoSec,
+    focusedTrailingIconColor = TmTextoSec,
+    unfocusedTrailingIconColor = TmTextoSec,
+    focusedPrefixColor = Color.White,
+    unfocusedPrefixColor = Color.White
 )
 
 
@@ -71,7 +83,7 @@ fun EncabezadoTm(titulo: String, onVolver: (() -> Unit)? = null) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(TmAzul)
+            .background(TmFondo)
             .statusBarsPadding()
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -94,31 +106,69 @@ fun EncabezadoTm(titulo: String, onVolver: (() -> Unit)? = null) {
 }
 
 @Composable
+private fun ItemBarraTm(icono: ImageVector, descripcion: String, seleccionado: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .width(56.dp)
+            .height(42.dp)
+            .clip(CircleShape)
+            .background(if (seleccionado) TmCirculo else Color.Transparent)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            icono,
+            contentDescription = descripcion,
+            tint = if (seleccionado) Color.White else TmTextoSec,
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+/** Barra inferior flotante en forma de píldora, con el item seleccionado resaltado. */
+@Composable
 fun BarraNavegacionTm(onInicio: () -> Unit = {}, onPerfil: () -> Unit = {}) {
     val menu = LocalMenuNavegacion.current
-    NavigationBar(containerColor = Color.White) {
-        if (menu != null) {
-            // Un botón por cada item que entrega el repositorio según el tipo de usuario
-            menu.items.forEach { item ->
-                NavigationBarItem(
-                    selected = menu.rutaActual == item.ruta,
-                    onClick = { menu.onNavegar(item.ruta) },
-                    icon = { Icon(item.icono, contentDescription = item.titulo) },
-                    label = { Text(item.titulo, fontSize = 10.sp, maxLines = 1) }
-                )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(TmFondo)
+            .navigationBarsPadding()
+            .padding(horizontal = 24.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = TmSuperficie,
+            border = BorderStroke(1.dp, TmBorde)
+        ) {
+            Row(
+                modifier = Modifier.padding(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (menu != null) {
+                    // Un botón por cada item que entrega el repositorio según el tipo de usuario
+                    menu.items.forEach { item ->
+                        ItemBarraTm(
+                            icono = item.icono,
+                            descripcion = item.titulo,
+                            seleccionado = menu.rutaActual == item.ruta,
+                            onClick = { menu.onNavegar(item.ruta) }
+                        )
+                    }
+                } else {
+                    ItemBarraTm(Icons.Outlined.Home, "Inicio", false, onInicio)
+                    ItemBarraTm(Icons.Outlined.Person, "Perfil", false, onPerfil)
+                }
             }
-        } else {
-            NavigationBarItem(selected = false, onClick = onInicio,
-                icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") })
-            NavigationBarItem(selected = false, onClick = onPerfil,
-                icon = { Icon(Icons.Default.Person, contentDescription = "Perfil") })
         }
     }
 }
 
 @Composable
 fun EtiquetaEstado(texto: String) {
-    Surface(shape = RoundedCornerShape(50), color = Color(0xFFE0E7FF)) {
+    Surface(shape = RoundedCornerShape(50), color = TmAzul.copy(alpha = 0.18f)) {
         Text(
             texto, color = TmAzul, fontSize = 12.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
@@ -131,7 +181,7 @@ fun EtiquetaEstado(texto: String) {
 fun TarjetaTm(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = Color.White,
+        color = TmSuperficie,
         border = BorderStroke(1.dp, TmBorde),
         modifier = modifier
             .fillMaxWidth()
@@ -173,16 +223,16 @@ fun SelectorTm(
             DropdownMenu(
                 expanded = abierto,
                 onDismissRequest = { abierto = false },
-                modifier = Modifier.background(Color.White)
+                modifier = Modifier.background(TmSuperficie)
             ) {
                 opciones.forEach { opcion ->
                     DropdownMenuItem(
-                        text = { Text(opcion, color = Color.Black) },
+                        text = { Text(opcion, color = Color.White) },
                         onClick = { onSeleccion(opcion); abierto = false }
                     )
                 }
             }
         }
-        if (error != null) Text(error, color = Color.Red, fontSize = 12.sp)
+        if (error != null) Text(error, color = TmRojo, fontSize = 12.sp)
     }
 }

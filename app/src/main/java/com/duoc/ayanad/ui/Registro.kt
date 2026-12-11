@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.duoc.ayanad.viewmodel.UsuarioFormViewModel
 
-private val AzulTecMundo = Color(0xFF2962FF)
+private val AzulTecMundo = TmAzul
 
 private val regiones = listOf(
     "Arica y Parinacota",
@@ -83,7 +83,7 @@ fun Registro(
                     onClick = { viewModel.actualizarCampo(tipoUsuario = "Productor", especialidad = "") },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (form.tipoUsuario == "Productor") AzulTecMundo else Color.LightGray
+                        containerColor = if (form.tipoUsuario == "Productor") AzulTecMundo else TmCirculo
                     )
                 ) {
                     Text("Soy un productor", color = Color.White)
@@ -93,7 +93,7 @@ fun Registro(
                     onClick = { viewModel.actualizarCampo(tipoUsuario = "Aplicador") },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (form.tipoUsuario == "Aplicador") AzulTecMundo else Color.LightGray
+                        containerColor = if (form.tipoUsuario == "Aplicador") AzulTecMundo else TmCirculo
                     )
                 ) {
                     Text("Soy un aplicador", color = Color.White)
@@ -156,7 +156,7 @@ fun Registro(
                         viewModel.actualizarCampo(telefono = it)
                     }
                 },
-                prefix = { Text("+56 9 ", color = Color.Black) },
+                prefix = { Text("+56 9 ", color = Color.White) },
                 label = { Text("Teléfono (8 dígitos)") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
@@ -186,11 +186,11 @@ fun Registro(
                 ExposedDropdownMenu(
                     expanded = regionExpanded,
                     onDismissRequest = { regionExpanded = false },
-                    modifier = Modifier.background(Color.White)
+                    modifier = Modifier.background(TmSuperficie)
                 ) {
                     regiones.forEach { region ->
                         DropdownMenuItem(
-                            text = { Text(text = region, color = Color.Black) },
+                            text = { Text(text = region, color = Color.White) },
                             onClick = {
                                 viewModel.actualizarCampo(region = region)
                                 regionExpanded = false
@@ -225,11 +225,11 @@ fun Registro(
                     ExposedDropdownMenu(
                         expanded = espExpanded,
                         onDismissRequest = { espExpanded = false },
-                        modifier = Modifier.background(Color.White)
+                        modifier = Modifier.background(TmSuperficie)
                     ) {
                         especialidades.forEach { esp ->
                             DropdownMenuItem(
-                                text = { Text(text = esp, color = Color.Black) },
+                                text = { Text(text = esp, color = Color.White) },
                                 onClick = {
                                     viewModel.actualizarCampo(especialidad = esp)
                                     espExpanded = false
@@ -242,7 +242,7 @@ fun Registro(
 
             // Mensaje de error
             errorMessage?.let { error ->
-                Text(text = error, color = Color.Red, fontSize = 14.sp)
+                Text(text = error, color = TmRojo, fontSize = 14.sp)
             }
 
             // Botón Registrarse

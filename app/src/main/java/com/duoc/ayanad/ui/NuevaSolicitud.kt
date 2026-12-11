@@ -54,7 +54,7 @@ fun NuevaSolicitud(
                 label = { Text("Superficie (ha)") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 isError = errors.superficie != null,
-                supportingText = errors.superficie?.let { { Text(it, color = Color.Red) } },
+                supportingText = errors.superficie?.let { { Text(it, color = TmRojo) } },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -146,7 +146,7 @@ private fun OpcionesExcluyentes(
                     onClick = { onSeleccion(opcion) },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (activa) TmAzul else Color.White,
+                        containerColor = if (activa) TmAzul else TmSuperficie,
                         contentColor = if (activa) Color.White else TmAzul
                     ),
                     border = if (activa) null else androidx.compose.foundation.BorderStroke(1.dp, TmBorde)

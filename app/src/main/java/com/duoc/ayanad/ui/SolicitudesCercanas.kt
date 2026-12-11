@@ -53,7 +53,7 @@ fun SolicitudesCercanas(
             Spacer(Modifier.height(12.dp))
 
             if (solicitudes.isEmpty()) {
-                Text("No hay solicitudes en esta región.", color = Color.Gray)
+                Text("No hay solicitudes en esta región.", color = TmTextoSec)
             }
 
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -67,7 +67,7 @@ fun SolicitudesCercanas(
                         Spacer(Modifier.height(4.dp))
                         Text(
                             if (s.distanciaKm > 0) "${s.region} - A ${s.distanciaKm} km" else s.region,
-                            color = Color.Gray, fontSize = 12.sp
+                            color = TmTextoSec, fontSize = 12.sp
                         )
                     }
                 }

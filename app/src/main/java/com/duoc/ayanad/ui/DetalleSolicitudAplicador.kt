@@ -52,7 +52,7 @@ fun DetalleSolicitudAplicador(
         ) {
             val s = solicitud
             if (s == null) {
-                Text("No se encontró la solicitud.", color = Color.Gray)
+                Text("No se encontró la solicitud.", color = TmTextoSec)
             } else {
                 TarjetaTm {
                     EtiquetaEstado(s.estado)
@@ -69,7 +69,7 @@ fun DetalleSolicitudAplicador(
                     )
                     if (s.comentarios.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
-                        Text("Comentarios: ${s.comentarios}", color = Color.Gray, fontSize = 14.sp)
+                        Text("Comentarios: ${s.comentarios}", color = TmTextoSec, fontSize = 14.sp)
                     }
                 }
 
@@ -83,7 +83,7 @@ fun DetalleSolicitudAplicador(
                 }
 
                 if (cerrada) {
-                    Text("Esta solicitud ya fue finalizada y no admite más ofertas.", color = Color.Gray)
+                    Text("Esta solicitud ya fue finalizada y no admite más ofertas.", color = TmTextoSec)
                 } else {
                     OutlinedTextField(
                         value = precio,
@@ -92,7 +92,7 @@ fun DetalleSolicitudAplicador(
                         label = { Text("Precio por ha (CLP)") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         isError = error != null,
-                        supportingText = error?.let { { Text(it, color = Color.Red) } },
+                        supportingText = error?.let { { Text(it, color = TmRojo) } },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )

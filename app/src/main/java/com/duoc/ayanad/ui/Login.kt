@@ -1,6 +1,7 @@
 package com.duoc.ayanad.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,18 +38,18 @@ fun Login(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF5F7FA))
+            .background(TmFondo)
     ) {
         // Franja superior azul con el logo
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(280.dp)
-                .background(Color(0xFF2962FF)),
+                .background(TmFondo),
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Surface(shape = RoundedCornerShape(24.dp), color = Color.White) {
+                Surface(shape = RoundedCornerShape(24.dp), color = Color.Transparent) {
                     // Si existe res/drawable/logo_tecmundo.png se muestra el logo; si no, el texto
                     val logoId = remember {
                         context.resources.getIdentifier("logo_tecmundo", "drawable", context.packageName)
@@ -73,7 +74,7 @@ fun Login(
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                Text("Productores y aplicadores", color = Color.White)
+                Text("Productores y aplicadores", color = TmTextoSec)
             }
         }
 
@@ -93,7 +94,7 @@ fun Login(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
             )
             if (errors.usuario != null) {
-                Text(text = errors.usuario!!, color = Color.Red, fontSize = 12.sp)
+                Text(text = errors.usuario!!, color = TmRojo, fontSize = 12.sp)
             }
 
             OutlinedTextField(
@@ -106,17 +107,17 @@ fun Login(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
             )
             if (errors.password != null) {
-                Text(text = errors.password!!, color = Color.Red, fontSize = 12.sp)
+                Text(text = errors.password!!, color = TmRojo, fontSize = 12.sp)
             }
 
             errorLogin?.let {
-                Text(text = it, color = Color.Red, fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp))
+                Text(text = it, color = TmRojo, fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp))
             }
 
             Button(
                 onClick = { viewModel.submit() },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2962FF))
+                colors = ButtonDefaults.buttonColors(containerColor = TmAzul)
             ) {
                 Text("Login", color = Color.White, fontSize = 16.sp)
             }
@@ -125,7 +126,7 @@ fun Login(
             Text("o")
 
             TextButton(onClick = onCrearCuenta) {
-                Text("Crear una cuenta", color = Color(0xFF2962FF))
+                Text("Crear una cuenta", color = TmAzul)
             }
         }
     }

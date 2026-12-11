@@ -51,7 +51,7 @@ fun DetalleSolicitudProductor(
                     Text("Producto: ${s.tipoProducto}", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     Text(
                         "Superficie: ${formatoHa(s.superficie)} ha - ${s.aplicacion}",
-                        color = Color.Gray, fontSize = 14.sp
+                        color = TmTextoSec, fontSize = 14.sp
                     )
                 }
             }
@@ -59,7 +59,7 @@ fun DetalleSolicitudProductor(
             Text("Ofertas", fontWeight = FontWeight.Bold, fontSize = 18.sp)
 
             if (ofertas.isEmpty()) {
-                Text("Aún no hay ofertas para esta solicitud.", color = Color.Gray)
+                Text("Aún no hay ofertas para esta solicitud.", color = TmTextoSec)
             }
 
             ofertas.forEach { oferta ->
@@ -88,7 +88,7 @@ private fun TarjetaOferta(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 if (oferta.calificacion > 0) "Calificación: ${oferta.calificacion}" else "Sin calificación",
-                color = Color.Gray, fontSize = 14.sp
+                color = TmTextoSec, fontSize = 14.sp
             )
             Spacer(Modifier.width(4.dp))
             Icon(Icons.Default.Star, contentDescription = null, tint = Color(0xFFFFB300), modifier = Modifier.size(16.dp))
@@ -105,7 +105,7 @@ private fun TarjetaOferta(
                         Icon(
                             Icons.Default.Star,
                             contentDescription = "$n estrellas",
-                            tint = if (n <= oferta.calificacionDada) Color(0xFFFFB300) else Color.LightGray,
+                            tint = if (n <= oferta.calificacionDada) Color(0xFFFFB300) else Color(0xFF3A3A3A),
                             modifier = Modifier.size(30.dp)
                         )
                     }

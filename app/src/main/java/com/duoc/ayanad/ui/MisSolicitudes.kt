@@ -17,9 +17,9 @@ import androidx.compose.ui.unit.sp
 import com.duoc.ayanad.model.Solicitud
 
 private fun estiloSolicitud(estado: String): Pair<Color, Color> = when (estado) {
-    "Pendiente" -> Pair(Color(0xFFFFA726), Color(0xFFFFF3E0))
-    "Con ofertas" -> Pair(Color(0xFF1976D2), Color(0xFFE3F2FD))
-    else -> Pair(Color(0xFF388E3C), Color(0xFFE8F5E9))
+    "Pendiente" -> Pair(Color(0xFFFFA726), Color(0x26FFA726))
+    "Con ofertas" -> Pair(TmAzul, Color(0x260A9CFF))
+    else -> Pair(Color(0xFF4ADE80), Color(0x264ADE80))
 }
 
 @Composable
@@ -53,8 +53,8 @@ fun MisSolicitudes(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2962FF)),
-                shape = RoundedCornerShape(8.dp)
+                colors = ButtonDefaults.buttonColors(containerColor = TmAzul),
+                shape = RoundedCornerShape(16.dp)
             ) {
                 Text(
                     text = "+ Nueva solicitud",
@@ -67,7 +67,7 @@ fun MisSolicitudes(
             Spacer(modifier = Modifier.height(20.dp))
 
             if (solicitudes.isEmpty()) {
-                Text("Aún no has publicado solicitudes.", color = Color.Gray)
+                Text("Aún no has publicado solicitudes.", color = TmTextoSec)
             }
 
             solicitudes.forEach { s ->
@@ -101,8 +101,9 @@ fun SolicitudCard(
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = TmSuperficie),
+        border = androidx.compose.foundation.BorderStroke(1.dp, TmBorde),
+        shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
@@ -131,7 +132,7 @@ fun SolicitudCard(
                 text = "Producto: $producto",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = Color.White
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -140,7 +141,7 @@ fun SolicitudCard(
             Text(
                 text = "Superficie: $superficie - $horario",
                 fontSize = 14.sp,
-                color = Color.Gray
+                color = TmTextoSec
             )
         }
     }

@@ -109,7 +109,7 @@ fun Perfil(
                 modifier = Modifier
                     .size(120.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFE0E7FF))
+                    .background(TmCirculo)
                     .clickable { tomarFoto() },
                 contentAlignment = Alignment.Center
             ) {
@@ -165,7 +165,7 @@ fun Perfil(
                 TarjetaTm {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Clasificación", color = Color.Gray, fontSize = 12.sp)
+                            Text("Clasificación", color = TmTextoSec, fontSize = 12.sp)
                             Text(
                                 text = clasificacion,
                                 color = TmAzul,
@@ -222,7 +222,7 @@ private fun CampoPerfil(
         prefix = prefijo?.let { { Text(it) } },
         keyboardOptions = KeyboardOptions(keyboardType = teclado),
         isError = error != null,
-        supportingText = error?.let { { Text(it, color = Color.Red) } },
+        supportingText = error?.let { { Text(it, color = TmRojo) } },
         singleLine = true,
         colors = tmCamposColors(),
         modifier = Modifier

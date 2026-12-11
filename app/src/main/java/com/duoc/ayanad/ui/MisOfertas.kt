@@ -16,9 +16,9 @@ import androidx.compose.ui.unit.sp
 import com.duoc.ayanad.model.OfertaDetalle
 
 private fun estiloOferta(estado: String): Pair<Color, Color> = when (estado) {
-    "Aceptada" -> Pair(Color(0xFF388E3C), Color(0xFFE8F5E9))
-    "Rechazada" -> Pair(Color(0xFFD32F2F), Color(0xFFFFEBEE))
-    else -> Pair(Color(0xFF1976D2), Color(0xFFE3F2FD))
+    "Aceptada" -> Pair(Color(0xFF4ADE80), Color(0x264ADE80))
+    "Rechazada" -> Pair(TmRojo, Color(0x26FF4D57))
+    else -> Pair(TmAzul, Color(0x260A9CFF))
 }
 
 @Composable
@@ -47,7 +47,7 @@ fun MisOfertas(
                 .padding(20.dp)
         ) {
             if (ofertas.isEmpty()) {
-                Text("Aún no has enviado ofertas.", color = Color.Gray)
+                Text("Aún no has enviado ofertas.", color = TmTextoSec)
             }
 
             ofertas.forEach { detalle ->
@@ -82,8 +82,9 @@ fun OfertaCard(
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = TmSuperficie),
+        border = androidx.compose.foundation.BorderStroke(1.dp, TmBorde),
+        shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
@@ -111,7 +112,7 @@ fun OfertaCard(
                 text = "Producto: $producto",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = Color.White
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -119,7 +120,7 @@ fun OfertaCard(
             Text(
                 text = "Superficie: $superficie",
                 fontSize = 14.sp,
-                color = Color.Gray
+                color = TmTextoSec
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -128,7 +129,7 @@ fun OfertaCard(
                 text = "Tu oferta: $tuOferta",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.DarkGray
+                color = TmTextoSec
             )
         }
     }

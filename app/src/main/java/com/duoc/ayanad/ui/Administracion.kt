@@ -45,7 +45,7 @@ fun Administracion(
             )
 
             if (usuarios.isEmpty()) {
-                Text("No hay usuarios registrados.", color = Color.Gray)
+                Text("No hay usuarios registrados.", color = TmTextoSec)
             }
 
             usuarios.forEach { u ->
@@ -53,7 +53,7 @@ fun Administracion(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text("${u.nombre} ${u.apellido}", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            Text(u.email, color = Color.Gray, fontSize = 13.sp)
+                            Text(u.email, color = TmTextoSec, fontSize = 13.sp)
                             Spacer(Modifier.height(6.dp))
                             EtiquetaEstado(
                                 if (u.tipoUsuario == "Aplicador" && u.especialidad.isNotBlank())
@@ -61,10 +61,10 @@ fun Administracion(
                                 else u.tipoUsuario
                             )
                             Spacer(Modifier.height(6.dp))
-                            Text("RUT: ${u.rut}  |  ${u.region}", color = Color.Gray, fontSize = 12.sp)
+                            Text("RUT: ${u.rut}  |  ${u.region}", color = TmTextoSec, fontSize = 12.sp)
                         }
                         TextButton(onClick = { porEliminar = u }) {
-                            Text("Eliminar", color = Color.Red)
+                            Text("Eliminar", color = TmRojo)
                         }
                     }
                 }
@@ -93,7 +93,7 @@ fun Administracion(
                 TextButton(onClick = {
                     viewModel.eliminar(u)
                     porEliminar = null
-                }) { Text("Eliminar", color = Color.Red) }
+                }) { Text("Eliminar", color = TmRojo) }
             },
             dismissButton = {
                 TextButton(onClick = { porEliminar = null }) { Text("Cancelar") }
